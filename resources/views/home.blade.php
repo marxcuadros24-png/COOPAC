@@ -3,24 +3,11 @@
   <section class="hero" data-enter aria-labelledby="hero-heading">
     <div class="container hero__grid">
       <div class="hero__content">
-        <div>
-          <span class="badge badge--pine">
-            <svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
-            <span>Registro SBS N.° 000150-2019 · Coracora, Ayacucho</span>
-          </span>
-        </div>
-
-        <p class="hero__coop-name">
-          <strong>COOPANCAS</strong> — Cooperativa de Ahorro y Crédito Ancascocha
-        </p>
-
         <h1 id="hero-heading" class="hero__title">
-          Ahorros y créditos para las familias de <span class="hero__title-accent">Coracora</span>.
+          <span class="hero__title-line1">COOPANCAS</span>
+          <span class="hero__title-line2">Cooperativa de Ahorro y Crédito Ancascocha</span>
+          <span class="hero__title-kicker">Coracora, Ayacucho</span>
         </h1>
-
-        <p class="hero__lead">
-          Acompañamos tus metas personales, tus estudios y el crecimiento de tu emprendimiento con atención directa en nuestra oficina principal.
-        </p>
 
         <div class="hero__actions">
           <a class="btn btn--primary" href="{{ route('hazte-socio') }}">

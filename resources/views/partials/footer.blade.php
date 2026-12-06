@@ -12,10 +12,28 @@
         <p class="footer-brand__desc">
           Cooperativa de Ahorro y Crédito al servicio del desarrollo económico, educativo y familiar en Coracora, Parinacochas, Ayacucho.
         </p>
+        <div class="footer-social" aria-label="Redes sociales oficiales">
+          <a
+            class="footer-social__link"
+            href="https://www.facebook.com/coopancas"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Síguenos en Facebook (@coopancas)"
+          >
+            <svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            <span>Facebook · @coopancas</span>
+          </a>
+        </div>
         <div class="footer-seals" aria-label="Respaldo regulatorio y atención al usuario">
-          <div class="footer-seal" title="Regulada por la Superintendencia de Banca, Seguros y AFP (SBS)">
+          <a
+            class="footer-seal footer-seal--link"
+            href="https://www.sbs.gob.pe/"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Regulada por la Superintendencia de Banca, Seguros y AFP (SBS) — ir a sbs.gob.pe"
+          >
             <img src="{{ asset('assets/images/Superintendecia.png') }}" alt="Superintendencia de Banca, Seguros y AFP (SBS)" width="320" height="170" loading="lazy" decoding="async">
-          </div>
+          </a>
           <a
             class="footer-seal footer-seal--link"
             href="{{ route('libro-reclamaciones') }}"

@@ -71,7 +71,7 @@
           <a class="btn btn--primary" href="tel:+51947381376">Llamar al 947 381 376</a>
           <a
             class="btn btn--secondary"
-            href="https://www.google.com/maps/search/?api=1&query=Jr.+Comercio+512,+Coracora,+Ayacucho,+Peru"
+            href="https://www.google.com/maps/search/?api=1&query=-15.017391,-73.778519"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -82,13 +82,19 @@
       </div>
 
       <div class="product-card">
-        <div class="product-card__media">
-          <img src="{{ asset('assets/images/hero-coracora.jpg') }}" alt="Vista panorámica de Coracora, Ayacucho" width="1280" height="714">
+        <div class="agency-map">
+          <iframe
+            title="Mapa de ubicación de COOPANCAS en Coracora (-15.017391, -73.778519)"
+            src="https://maps.google.com/maps?q=-15.017391,-73.778519&z=17&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
         </div>
         <div class="product-card__body">
-          <h2 class="product-card__title" style="font-size: 1.15rem;">Cobertura en Parinacochas</h2>
+          <h2 class="product-card__title" style="font-size: 1.15rem;">Ubicación en Coracora</h2>
           <p class="product-card__desc">
-            Desde Coracora impulsamos el desarrollo económico de emprendedores, comerciantes, agricultores y familias de la provincia.
+            Jr. Comercio 512, Coracora — Parinacochas, Ayacucho. Coordenadas: <span class="tabular">-15.017391, -73.778519</span>.
           </p>
         </div>
       </div>
