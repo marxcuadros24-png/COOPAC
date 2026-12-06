@@ -80,7 +80,7 @@
             class="field__control"
             type="email"
             name="email"
-            value="{{ old('email', 'admin@coopancascocha.com') }}"
+            value="{{ old('email') }}"
             required
             autocomplete="username"
             autofocus

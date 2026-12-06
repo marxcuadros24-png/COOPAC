@@ -303,7 +303,7 @@
                     </button>
                   </form>
 
-                  <form method="POST" action="{{ route('admin.comunicados.destroy', $item) }}" onsubmit="return confirm('¿Eliminar este comunicado permanentemente?');">
+                  <form method="POST" action="{{ route('admin.comunicados.destroy', $item) }}" data-confirm="¿Eliminar este comunicado permanentemente?">
                     @csrf
                     @method('DELETE')
                     <button class="btn btn--danger btn--sm" type="submit">Eliminar</button>
@@ -312,6 +312,118 @@
               </div>
             </article>
           @endforeach
+        </div>
+      @endif
+    </section>
+
+    <section aria-labelledby="convocatorias-admin-heading">
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-block-end: 1rem;">
+        <h2 id="convocatorias-admin-heading" style="font-size: 1.2rem; font-weight: 800;">Convocatorias (solo imágenes)</h2>
+        <span class="badge badge--sun tabular">
+          {{ $convocatorias->where('is_active', true)->count() }} visibles / {{ $convocatorias->count() }} total
+        </span>
+      </div>
+
+      <form method="POST" action="{{ route('admin.convocatorias.store') }}" enctype="multipart/form-data" class="panel" style="display: grid; gap: 1rem; margin-block-end: 1.25rem;">
+        @csrf
+        <div class="form-row">
+          <div class="field">
+            <label class="field__label" for="conv-images-input">Afiche de convocatoria (imagen) <span class="field__required">*</span></label>
+            <input id="conv-images-input" class="field__control" type="file" name="images[]" accept="image/jpeg,image/png,image/webp" multiple required>
+          </div>
+          <div class="field">
+            <label class="field__label" for="conv-pdf-input">Bases de la convocatoria (PDF opcional)</label>
+            <input id="conv-pdf-input" class="field__control" type="file" name="bases_pdf" accept="application/pdf">
+          </div>
+        </div>
+        <div>
+          <button class="btn btn--primary btn--sm" type="submit">Publicar convocatoria</button>
+        </div>
+      </form>
+
+      @if ($convocatorias->isEmpty())
+        <p class="flyers-empty">No hay convocatorias publicadas aún.</p>
+      @else
+        <div class="admin-grid">
+          @foreach ($convocatorias as $conv)
+            <article class="admin-card {{ $conv->is_active ? '' : 'is-hidden-item' }}">
+              <div class="admin-card__media">
+                <img src="{{ $conv->image_url }}" alt="{{ $conv->alt }}" loading="lazy">
+                <span class="badge admin-card__badge {{ $conv->is_active ? 'badge--pine' : 'badge--sun' }}">
+                  {{ $conv->is_active ? 'Visible' : 'Oculto' }}
+                </span>
+              </div>
+              <div class="admin-card__body">
+                <p style="font-size: 0.875rem; font-weight: 600;">{{ $conv->alt }}</p>
+                <div class="admin-card__controls">
+                  <form method="POST" action="{{ route('admin.convocatorias.toggle', $conv) }}">
+                    @csrf
+                    @method('PATCH')
+                    <button class="btn btn--secondary btn--sm" type="submit">{{ $conv->is_active ? 'Ocultar' : 'Mostrar' }}</button>
+                  </form>
+                  <form method="POST" action="{{ route('admin.convocatorias.destroy', $conv) }}" data-confirm="¿Eliminar esta convocatoria?">
+                    @csrf
+                    @method('DELETE')
+                    <button class="btn btn--danger btn--sm" type="submit">Eliminar</button>
+                  </form>
+                </div>
+              </div>
+            </article>
+          @endforeach
+        </div>
+      @endif
+    </section>
+
+    <section aria-labelledby="reclamos-heading">
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-block-end: 1rem;">
+        <h2 id="reclamos-heading" style="font-size: 1.2rem; font-weight: 800;">Libro de Reclamaciones</h2>
+        <span class="badge badge--pine tabular">{{ $complaints->count() }} registros</span>
+      </div>
+
+      @if ($complaints->isEmpty())
+        <p class="flyers-empty">No hay reclamos ni quejas registradas.</p>
+      @else
+        <div class="requests-table-wrap">
+          <table class="requests-table">
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Fecha</th>
+                <th>Tipo</th>
+                <th>Consumidor</th>
+                <th>Documento</th>
+                <th>Bien</th>
+                <th>Detalle</th>
+                <th>Pruebas</th>
+              </tr>
+            </thead>
+            <tbody>
+              @foreach ($complaints as $comp)
+                <tr>
+                  <td class="tabular"><strong>{{ $comp->ticket_code }}</strong></td>
+                  <td class="tabular">{{ $comp->created_at?->format('d/m/Y H:i') }}</td>
+                  <td>{{ $comp->claim_type }}</td>
+                  <td>{{ $comp->full_name }}</td>
+                  <td class="tabular">{{ $comp->document_type }} {{ $comp->document_number }}</td>
+                  <td>{{ $comp->item_type }}: {{ $comp->item_description }}</td>
+                  <td>{{ $comp->detail }}</td>
+                  <td>
+                    @if (!empty($comp->attachments))
+                      @foreach ($comp->attachments as $att)
+                        <div>
+                          <a href="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($att['path']) }}" target="_blank" rel="noopener">
+                            {{ $att['name'] }}
+                          </a>
+                        </div>
+                      @endforeach
+                    @else
+                      —
+                    @endif
+                  </td>
+                </tr>
+              @endforeach
+            </tbody>
+          </table>
         </div>
       @endif
     </section>
@@ -379,6 +491,13 @@
       if (e.dataTransfer?.files?.length && imagesInput) {
         imagesInput.files = e.dataTransfer.files;
         uploadForm.submit();
+      }
+    });
+
+    document.addEventListener('submit', (e) => {
+      const form = e.target.closest('form[data-confirm]');
+      if (form && !window.confirm(form.dataset.confirm || '¿Confirmar acción?')) {
+        e.preventDefault();
       }
     });
   </script>

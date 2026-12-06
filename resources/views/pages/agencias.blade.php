@@ -48,14 +48,27 @@
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
             </span>
             <div>
-              <dt>Teléfono fijo</dt>
-              <dd><a class="tabular" href="tel:+5166616270" style="color: var(--accent-primary); text-decoration: none;">+51 66 616 270</a></dd>
+              <dt>Teléfonos de atención</dt>
+              <dd>
+                <a class="tabular" href="tel:+51947381376" style="color: var(--accent-primary); text-decoration: none;">947 381 376</a> ·
+                <a class="tabular" href="tel:+5166616270" style="color: var(--accent-primary); text-decoration: none;">(Fijo) +51 66 616 270</a>
+              </dd>
+            </div>
+          </div>
+
+          <div class="agency-detail">
+            <span class="agency-detail__icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            </span>
+            <div>
+              <dt>Correo electrónico</dt>
+              <dd><a href="mailto:informes@coopancascocha.com" style="color: var(--accent-primary); text-decoration: none;">informes@coopancascocha.com</a></dd>
             </div>
           </div>
         </dl>
 
         <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
-          <a class="btn btn--primary" href="tel:+5166616270">Llamar a oficina</a>
+          <a class="btn btn--primary" href="tel:+51947381376">Llamar al 947 381 376</a>
           <a
             class="btn btn--secondary"
             href="https://www.google.com/maps/search/?api=1&query=Jr.+Comercio+512,+Coracora,+Ayacucho,+Peru"

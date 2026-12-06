@@ -4,7 +4,9 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\AnalystRequest;
+use App\Models\Complaint;
 use App\Models\Comunicado;
+use App\Models\Convocatoria;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -16,11 +18,15 @@ class ComunicadoController extends Controller
     public function index(): View
     {
         $comunicados = Comunicado::query()->ordered()->get();
+        $convocatorias = Convocatoria::query()->ordered()->get();
         $requests = AnalystRequest::query()->latest()->take(20)->get();
+        $complaints = Complaint::query()->latest()->take(20)->get();
 
         return view('admin.comunicados', [
             'comunicados' => $comunicados,
+            'convocatorias' => $convocatorias,
             'requests' => $requests,
+            'complaints' => $complaints,
         ]);
     }
 
@@ -113,5 +119,67 @@ class ComunicadoController extends Controller
         return redirect()
             ->route('admin.comunicados.index')
             ->with('status', 'Comunicado eliminado.');
+    }
+
+    public function storeConvocatoria(Request $request): RedirectResponse
+    {
+        $request->validate([
+            'images' => ['required', 'array', 'min:1'],
+            'images.*' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+            'bases_pdf' => ['nullable', 'file', 'mimes:pdf', 'max:10240'],
+        ]);
+
+        $pdfPath = $request->hasFile('bases_pdf')
+            ? $request->file('bases_pdf')->store('convocatorias', 'public')
+            : null;
+
+        $minOrder = (int) (Convocatoria::query()->min('sort_order') ?? 1);
+        $uploadedCount = 0;
+
+        foreach ($request->file('images', []) as $file) {
+            $path = $file->store('convocatorias', 'public');
+            $baseName = pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME);
+            $cleanName = Str::of($baseName)->replace(['-', '_'], ' ')->trim()->toString();
+
+            $minOrder -= 1;
+            Convocatoria::query()->create([
+                'image_path' => $path,
+                'bases_pdf_path' => $pdfPath,
+                'alt' => $cleanName !== '' ? "Convocatoria COOPANCAS: {$cleanName}" : 'Convocatoria COOPANCAS',
+                'sort_order' => max(0, $minOrder),
+                'is_active' => true,
+            ]);
+            $uploadedCount++;
+        }
+
+        return redirect()
+            ->route('admin.comunicados.index')
+            ->with('status', "Se subieron {$uploadedCount} convocatoria(s) correctamente.");
+    }
+
+    public function toggleConvocatoria(Convocatoria $convocatoria): RedirectResponse
+    {
+        $convocatoria->is_active = ! $convocatoria->is_active;
+        $convocatoria->save();
+
+        return redirect()
+            ->route('admin.comunicados.index')
+            ->with('status', 'Estado de convocatoria actualizado.');
+    }
+
+    public function destroyConvocatoria(Convocatoria $convocatoria): RedirectResponse
+    {
+        if ($convocatoria->image_path && Storage::disk('public')->exists($convocatoria->image_path)) {
+            Storage::disk('public')->delete($convocatoria->image_path);
+        }
+        if ($convocatoria->bases_pdf_path && Storage::disk('public')->exists($convocatoria->bases_pdf_path)) {
+            Storage::disk('public')->delete($convocatoria->bases_pdf_path);
+        }
+
+        $convocatoria->delete();
+
+        return redirect()
+            ->route('admin.comunicados.index')
+            ->with('status', 'Convocatoria eliminada.');
     }
 }

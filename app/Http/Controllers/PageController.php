@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Comunicado;
+use App\Models\Convocatoria;
 use Illuminate\View\View;
 use Throwable;
 
@@ -172,6 +173,10 @@ class PageController extends Controller
         } catch (Throwable) {
             $comunicados = [
                 [
+                    'src' => asset('assets/comunicados/comunicado-inicio-clases.jpg'),
+                    'alt' => 'Campaña Escolar COOPANCAS: Préstamos Inicio de Clases',
+                ],
+                [
                     'src' => asset('assets/comunicados/comunicado-ahorro.jpg'),
                     'alt' => 'Comunicado COOPANCAS: Campaña de Ahorro 2026 en Coracora',
                 ],
@@ -184,6 +189,39 @@ class PageController extends Controller
 
         return view('pages.noticias', [
             'comunicados' => $comunicados,
+        ]);
+    }
+
+    public function convocatorias(): View
+    {
+        try {
+            $convocatorias = Convocatoria::query()
+                ->active()
+                ->ordered()
+                ->get()
+                ->map(fn (Convocatoria $item) => [
+                    'src' => $item->image_url,
+                    'alt' => $item->alt,
+                    'pdf' => $item->bases_pdf_url,
+                ])
+                ->all();
+        } catch (Throwable) {
+            $convocatorias = [
+                [
+                    'src' => asset('assets/convocatorias/convocatoria-analista.jpg'),
+                    'alt' => 'Convocatoria Laboral COOPANCAS: Analista de Créditos en Coracora',
+                    'pdf' => asset('assets/convocatorias/bases-analista-creditos.pdf'),
+                ],
+                [
+                    'src' => asset('assets/convocatorias/convocatoria-caja.jpg'),
+                    'alt' => 'Convocatoria COOPANCAS 2026: Asistente de Operaciones y Caja',
+                    'pdf' => asset('assets/convocatorias/bases-asistente-caja.pdf'),
+                ],
+            ];
+        }
+
+        return view('pages.convocatorias', [
+            'convocatorias' => $convocatorias,
         ]);
     }
 }

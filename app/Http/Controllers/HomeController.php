@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\AnalystRequest;
 use App\Models\Comunicado;
+use App\Models\Convocatoria;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -27,6 +28,10 @@ class HomeController extends Controller
         } catch (Throwable) {
             $comunicados = [
                 [
+                    'src' => asset('assets/comunicados/comunicado-inicio-clases.jpg'),
+                    'alt' => 'Campaña Escolar COOPANCAS: Préstamos Inicio de Clases',
+                ],
+                [
                     'src' => asset('assets/comunicados/comunicado-ahorro.jpg'),
                     'alt' => 'Comunicado COOPANCAS: Campaña de Ahorro 2026 en Coracora',
                 ],
@@ -37,8 +42,52 @@ class HomeController extends Controller
             ];
         }
 
+        try {
+            $convocatorias = Convocatoria::query()
+                ->active()
+                ->ordered()
+                ->get()
+                ->map(fn (Convocatoria $item) => [
+                    'src' => $item->image_url,
+                    'alt' => $item->alt,
+                    'type' => 'Convocatoria',
+                    'route' => route('convocatorias'),
+                    'cta' => 'Ver convocatorias',
+                ])
+                ->all();
+        } catch (Throwable) {
+            $convocatorias = [
+                [
+                    'src' => asset('assets/convocatorias/convocatoria-analista.jpg'),
+                    'alt' => 'Convocatoria Laboral COOPANCAS: Analista de Créditos en Coracora',
+                    'type' => 'Convocatoria',
+                    'route' => route('convocatorias'),
+                    'cta' => 'Ver convocatorias',
+                ],
+                [
+                    'src' => asset('assets/convocatorias/convocatoria-caja.jpg'),
+                    'alt' => 'Convocatoria COOPANCAS 2026: Asistente de Operaciones y Caja',
+                    'type' => 'Convocatoria',
+                    'route' => route('convocatorias'),
+                    'cta' => 'Ver convocatorias',
+                ],
+            ];
+        }
+
+        $carouselSlides = array_merge(
+            array_map(fn ($c) => [
+                'src' => $c['src'],
+                'alt' => $c['alt'],
+                'type' => 'Comunicado y Noticia',
+                'route' => route('noticias'),
+                'cta' => 'Ver comunicados',
+            ], $comunicados),
+            $convocatorias
+        );
+
         return view('home', [
             'comunicados' => $comunicados,
+            'carouselSlides' => $carouselSlides,
         ]);
     }
 

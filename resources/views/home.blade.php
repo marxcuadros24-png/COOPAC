@@ -10,12 +10,16 @@
           </span>
         </div>
 
+        <p class="hero__coop-name">
+          <strong>COOPANCAS</strong> — Cooperativa de Ahorro y Crédito Ancascocha
+        </p>
+
         <h1 id="hero-heading" class="hero__title">
-          Ahorros y créditos para las familias de Coracora.
+          Ahorros y créditos para las familias de <span class="hero__title-accent">Coracora</span>.
         </h1>
 
         <p class="hero__lead">
-          En la Cooperativa de Ahorro y Crédito Ancascocha acompañamos tus metas personales, tus estudios y el crecimiento de tu emprendimiento con atención directa en nuestra oficina principal.
+          Acompañamos tus metas personales, tus estudios y el crecimiento de tu emprendimiento con atención directa en nuestra oficina principal.
         </p>
 
         <div class="hero__actions">
@@ -41,116 +45,47 @@
       </div>
 
       <div class="hero__visual">
-        <div class="promo-carousel" role="region" aria-roledescription="carrusel" aria-label="Campañas y promociones para socios">
+        <div class="promo-carousel" role="region" aria-roledescription="carrusel" aria-label="Noticias, comunicados y convocatorias">
           <div class="promo-carousel__viewport">
             <div id="promo-track" class="promo-carousel__track">
-              <article class="promo-slide" aria-label="Promoción 1 de 3">
-                <div class="promo-slide__media promo-slide__media--contain">
-                  <img
-                    src="{{ asset('assets/comunicados/comunicado-ahorro.jpg') }}"
-                    alt="Campaña de Ahorro 2026 COOPANCAS en Coracora"
-                    width="720"
-                    height="964"
-                    fetchpriority="high"
-                  >
+              @foreach ($carouselSlides as $slideIndex => $slide)
+                <div class="promo-slide" aria-label="Publicación {{ $slideIndex + 1 }} de {{ count($carouselSlides) }}">
+                  <a class="promo-slide__link" href="{{ $slide['route'] }}" aria-label="{{ $slide['alt'] }} — ir a {{ $slide['type'] }}">
+                    <img
+                      src="{{ $slide['src'] }}"
+                      alt="{{ $slide['alt'] }}"
+                      width="720"
+                      height="964"
+                      @if ($slideIndex === 0) fetchpriority="high" @else loading="lazy" decoding="async" @endif
+                    >
+                  </a>
                 </div>
-                <div class="promo-slide__body">
-                  <span class="badge badge--pine">Campaña vigente</span>
-                  <h2 class="promo-slide__title">Campaña de Ahorro 2026</h2>
-                  <p class="promo-slide__desc">
-                    Haz crecer tus ahorros con tasas competitivas en Plazo Fijo y libre disponibilidad en Ahorro Personal.
-                  </p>
-                  <div>
-                    <a class="btn btn--primary" href="{{ route('ahorros') }}">Simular ahorro</a>
-                  </div>
-                </div>
-              </article>
-
-              <article class="promo-slide" aria-label="Promoción 2 de 3">
-                <div class="promo-slide__media promo-slide__media--contain">
-                  <img
-                    src="{{ asset('assets/comunicados/comunicado-estudios.jpg') }}"
-                    alt="Campaña Créditos para Estudios COOPANCAS"
-                    width="720"
-                    height="964"
-                    loading="lazy"
-                    decoding="async"
-                  >
-                </div>
-                <div class="promo-slide__body">
-                  <span class="badge badge--sun">Educación</span>
-                  <h2 class="promo-slide__title">Créditos para Estudios</h2>
-                  <p class="promo-slide__desc">
-                    Financia matrículas, pensiones universitarias o técnicas y titulación con cuotas mensuales flexibles.
-                  </p>
-                  <div>
-                    <a class="btn btn--primary" href="{{ route('creditos') }}">Simular crédito</a>
-                  </div>
-                </div>
-              </article>
-
-              <article class="promo-slide" aria-label="Promoción 3 de 3">
-                <div class="promo-slide__media">
-                  <img
-                    src="{{ asset('assets/images/emprendedora-coracora.jpg') }}"
-                    alt="Socia emprendedora de COOPANCAS en su negocio local"
-                    width="960"
-                    height="717"
-                    loading="lazy"
-                    decoding="async"
-                  >
-                </div>
-                <div class="promo-slide__body">
-                  <span class="badge badge--pine">Para futuros socios</span>
-                  <h2 class="promo-slide__title">Impulsa tu Emprendimiento</h2>
-                  <p class="promo-slide__desc">
-                    Capital de trabajo rápido para comerciantes, distribuidores de alimentos y productores de Coracora.
-                  </p>
-                  <div>
-                    <a class="btn btn--primary" href="{{ route('hazte-socio') }}">Hazte Socio</a>
-                  </div>
-                </div>
-              </article>
+              @endforeach
             </div>
           </div>
 
           <div class="promo-carousel__controls">
-            <div class="promo-carousel__dots" role="tablist" aria-label="Seleccionar campaña">
-              <button class="promo-dot" type="button" role="tab" aria-selected="true" aria-label="Campaña 1: Campaña de Ahorro 2026" data-slide="0"></button>
-              <button class="promo-dot" type="button" role="tab" aria-selected="false" aria-label="Campaña 2: Créditos para Estudios" data-slide="1"></button>
-              <button class="promo-dot" type="button" role="tab" aria-selected="false" aria-label="Campaña 3: Impulsa tu Emprendimiento" data-slide="2"></button>
+            <div class="promo-carousel__dots" role="tablist" aria-label="Seleccionar publicación">
+              @foreach ($carouselSlides as $slideIndex => $slide)
+                <button
+                  class="promo-dot"
+                  type="button"
+                  role="tab"
+                  aria-selected="{{ $slideIndex === 0 ? 'true' : 'false' }}"
+                  aria-label="Ver {{ $slide['type'] }} {{ $slideIndex + 1 }}"
+                  data-slide="{{ $slideIndex }}"
+                ></button>
+              @endforeach
             </div>
             <div class="promo-carousel__arrows">
-              <button id="promo-prev" class="promo-arrow" type="button" aria-label="Campaña anterior">
+              <button id="promo-prev" class="promo-arrow" type="button" aria-label="Publicación anterior">
                 <svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
               </button>
-              <button id="promo-next" class="promo-arrow" type="button" aria-label="Siguiente campaña">
+              <button id="promo-next" class="promo-arrow" type="button" aria-label="Siguiente publicación">
                 <svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
               </button>
             </div>
           </div>
-        </div>
-
-        <div class="hero__spotlights" aria-label="Productos destacados">
-          <a class="spotlight-card" href="{{ route('ahorros') }}">
-            <div>
-              <p class="spotlight-card__title">Ahorros personales</p>
-              <p class="spotlight-card__sub">Ver más y simular tu meta</p>
-            </div>
-            <span class="spotlight-card__arrow" aria-hidden="true">
-              <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </span>
-          </a>
-
-          <a class="spotlight-card" href="{{ route('creditos') }}">
-            <div>
-              <p class="spotlight-card__title">Créditos para estudios</p>
-              <p class="spotlight-card__sub">Ver más y calcular tu cuota</p>
-            </div>
-            <span class="spotlight-card__arrow" aria-hidden="true">
-              <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </span>
-          </a>
         </div>
       </div>
     </div>
@@ -430,8 +365,12 @@
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
             </span>
             <div>
-              <dt>Teléfono fijo</dt>
-              <dd><a class="tabular" href="tel:+5166616270" style="color: var(--accent-primary); text-decoration: none;">+51 66 616 270</a></dd>
+              <dt>Teléfonos y correo</dt>
+              <dd>
+                <a class="tabular" href="tel:+51947381376" style="color: var(--accent-primary); text-decoration: none;">947 381 376</a> ·
+                <a class="tabular" href="tel:+5166616270" style="color: var(--accent-primary); text-decoration: none;">+51 66 616 270</a><br>
+                <a href="mailto:informes@coopancascocha.com" style="color: var(--accent-primary); text-decoration: none;">informes@coopancascocha.com</a>
+              </dd>
             </div>
           </div>
         </dl>

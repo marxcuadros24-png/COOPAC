@@ -3,7 +3,9 @@
 namespace Tests\Feature;
 
 use App\Models\AnalystRequest;
+use App\Models\Complaint;
 use App\Models\Comunicado;
+use App\Models\Convocatoria;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
@@ -30,14 +32,63 @@ class CoopancasTest extends TestCase
             'is_active' => false,
         ]);
 
+        Convocatoria::query()->create([
+            'image_path' => 'convocatorias/convocatoria-analista.jpg',
+            'bases_pdf_path' => 'convocatorias/bases-analista-creditos.pdf',
+            'alt' => 'Convocatoria Analista Visible',
+            'sort_order' => 1,
+            'is_active' => true,
+        ]);
+
         $response = $this->get('/');
 
         $response->assertStatus(200);
         $response->assertSee('Comunicado Visible');
+        $response->assertSee('Convocatoria Analista Visible');
         $response->assertDontSee('Comunicado Oculto');
         $response->assertDontSee('Administrar comunicados');
         $response->assertDontSee('Gestor de Comunicados');
-        $response->assertSee('Campaña de Ahorro 2026');
+        $response->assertSee('947 381 376');
+        $response->assertSee('informes@coopancascocha.com');
+        $response->assertSee('Superintendecia.png');
+        $response->assertSee('libro-de-reclamaciones-37735.svg');
+        $response->assertSee('wa.me/51947381376');
+        $response->assertDontSee('hero__spotlights');
+
+        $this->get('/convocatorias')
+            ->assertStatus(200)
+            ->assertSee('Descargar bases (PDF)');
+    }
+
+    public function test_libro_de_reclamaciones_validates_and_stores_complaint(): void
+    {
+        Storage::fake('public');
+        $proof = UploadedFile::fake()->image('voucher.jpg', 400, 300);
+
+        $response = $this->post('/libro-de-reclamaciones', [
+            'full_name' => 'Carlos Mendoza Quispe',
+            'document_type' => 'DNI',
+            'document_number' => '45891234',
+            'address' => 'Jr. Comercio 120, Coracora',
+            'district' => 'Coracora, Parinacochas, Ayacucho',
+            'phone' => '947381376',
+            'email' => 'carlos@example.com',
+            'branch' => 'Oficina Principal Coracora (Jr. Comercio 512)',
+            'item_type' => 'Servicio',
+            'claimed_amount' => '150.00',
+            'item_description' => 'Atención en ventanilla de ahorros',
+            'claim_type' => 'Queja',
+            'detail' => 'Demora excesiva en la atención en caja durante la mañana.',
+            'request_detail' => 'Solicito mejorar los tiempos de atención al socio.',
+            'attachments' => [$proof],
+            'consent' => '1',
+        ]);
+
+        $response->assertRedirect('/libro-de-reclamaciones');
+        $complaint = Complaint::query()->where('document_number', '45891234')->firstOrFail();
+        $this->assertSame('Queja', $complaint->claim_type);
+        $this->assertCount(1, $complaint->attachments);
+        Storage::disk('public')->assertExists($complaint->attachments[0]['path']);
     }
 
     public function test_all_public_routes_return_ok(): void
@@ -59,6 +110,8 @@ class CoopancasTest extends TestCase
             '/ahorros',
             '/agencias',
             '/noticias',
+            '/convocatorias',
+            '/libro-de-reclamaciones',
         ];
 
         foreach ($routes as $uri) {

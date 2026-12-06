@@ -22,9 +22,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ asset('assets/css/styles.css') }}">
+  <link rel="stylesheet" href="{{ asset('assets/css/styles.css') }}?v={{ filemtime(public_path('assets/css/styles.css')) }}">
   <script>document.documentElement.classList.add('m-enter');</script>
-  <script type="module" src="{{ asset('assets/js/main.js') }}"></script>
+  <script type="module" src="{{ asset('assets/js/main.js') }}?v={{ filemtime(public_path('assets/js/main.js')) }}"></script>
 </head>
 <body>
   <a class="skip-link" href="#contenido-principal">Ir al contenido principal</a>
@@ -36,6 +36,18 @@
   </main>
 
   @include('partials.footer')
+
+  <!-- Botón flotante animado de WhatsApp para consultas -->
+  <a
+    class="whatsapp-fab"
+    href="https://wa.me/51947381376?text={{ rawurlencode('Hola COOPANCAS, deseo realizar una consulta sobre sus productos y servicios.') }}"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Consultas por WhatsApp al 947 381 376"
+  >
+    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    <span>WhatsApp</span>
+  </a>
 
   <!-- Barra fija inferior móvil (Thumb Zone) -->
   <nav class="mobile-bar" aria-label="Accesos rápidos móviles">
