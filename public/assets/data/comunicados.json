@@ -1,0 +1,19 @@
+{
+  "updatedAt": "2026-12-05T16:55:00-05:00",
+  "items": [
+    {
+      "id": "com-1",
+      "image": "assets/comunicados/comunicado-ahorro.jpg",
+      "alt": "Comunicado COOPANCAS: Campaña de Ahorro 2026 en Coracora",
+      "active": true,
+      "createdAt": "2026-12-05"
+    },
+    {
+      "id": "com-2",
+      "image": "assets/comunicados/comunicado-estudios.jpg",
+      "alt": "Comunicado COOPANCAS: Créditos para Estudios — Horario de atención",
+      "active": true,
+      "createdAt": "2026-12-05"
+    }
+  ]
+}
