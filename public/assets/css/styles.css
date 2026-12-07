@@ -147,6 +147,7 @@
     color: var(--text-primary);
     background-color: var(--bg-canvas);
     text-rendering: optimizeLegibility;
+    overflow-x: clip;
   }
 
   h1,
@@ -514,22 +515,20 @@
     padding-block: 0.6rem;
   }
 
-  .header-inner>* {
-    flex-shrink: 0;
-    white-space: nowrap;
-  }
-
   .brand {
     display: inline-flex;
     align-items: center;
     gap: 0.75rem;
     text-decoration: none;
+    min-inline-size: 0;
     min-block-size: 2.75rem;
+    flex: 1 1 auto;
   }
 
   .brand__logo {
     inline-size: 3.35rem;
     block-size: 3.35rem;
+    flex-shrink: 0;
     border-radius: 50%;
     object-fit: cover;
     border: 1px solid var(--border-subtle);
@@ -538,6 +537,7 @@
 
   .brand__text {
     display: grid;
+    min-inline-size: 0;
     line-height: 1.1;
   }
 
@@ -556,10 +556,37 @@
     letter-spacing: 0.01em;
   }
 
+  @media (max-width: 48rem) {
+    .brand {
+      gap: 0.5rem;
+    }
+
+    .brand__logo {
+      inline-size: 2.5rem;
+      block-size: 2.5rem;
+    }
+
+    .brand__name {
+      font-size: 1rem;
+    }
+
+    .brand__sub {
+      font-size: 0.6875rem;
+      line-height: 1.2;
+      white-space: normal;
+    }
+
+    .menu-button {
+      padding: 0.45rem 0.7rem;
+      font-size: 0.8125rem;
+    }
+  }
+
   .site-nav {
     display: flex;
     align-items: center;
     gap: var(--space-3);
+    flex-shrink: 0;
   }
 
   .menu-button {
@@ -1213,7 +1240,7 @@
 
   .hero__title-line1 {
     display: block;
-    font-size: clamp(3.35rem, 7.6vw, 6.1rem);
+    font-size: clamp(2.25rem, 7.6vw, 6.1rem);
     font-weight: 700;
     font-style: normal;
     text-transform: uppercase;
@@ -1225,7 +1252,7 @@
   .hero__title-line2 {
     display: block;
     margin-top: 0.24em;
-    font-size: clamp(1.9rem, 3.4vw, 2.85rem);
+    font-size: clamp(1.35rem, 3.4vw, 2.85rem);
     font-weight: 700;
     font-style: italic;
     line-height: 1.12;
@@ -2497,10 +2524,10 @@
 
   .whatsapp-fab {
     position: fixed;
-    inset-block-end: calc(4.75rem + env(safe-area-inset-bottom, 0px));
+    inset-block-end: 1.5rem;
     inset-inline-end: var(--container-pad);
     z-index: 48;
-    display: inline-flex;
+    display: none;
     align-items: center;
     gap: 0.55rem;
     min-block-size: 3.15rem;
@@ -2533,6 +2560,7 @@
 
   @media (min-width: 56rem) {
     .whatsapp-fab {
+      display: inline-flex;
       inset-block-end: 1.5rem;
     }
   }
@@ -2639,9 +2667,9 @@
     inset-inline: 0;
     z-index: 45;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.5rem;
-    padding: 0.5rem var(--container-pad) calc(0.5rem + env(safe-area-inset-bottom, 0px));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+    padding: 0.55rem var(--container-pad) calc(0.55rem + env(safe-area-inset-bottom, 0px));
     background-color: rgba(255, 255, 255, 0.97);
     backdrop-filter: blur(10px);
     border-block-start: 1px solid var(--border-subtle);
@@ -2658,19 +2686,25 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.3rem;
+    gap: 0.4rem;
     min-inline-size: 0;
     min-block-size: 3rem;
-    padding: 0.45rem 0.25rem;
+    padding: 0.5rem 0.75rem;
     border-radius: var(--radius-sm);
     border: 1px solid var(--border-strong);
     font-family: var(--font-display);
-    font-size: clamp(0.75rem, 3.2vw, 0.85rem);
+    font-size: 0.875rem;
     font-weight: 700;
     text-decoration: none;
     white-space: nowrap;
     background-color: var(--bg-surface);
     color: var(--text-primary);
+  }
+
+  .mobile-bar__item--whatsapp {
+    border-color: #b7dfc4;
+    background-color: #e6f4ea;
+    color: #146c34;
   }
 
   .mobile-bar__item--primary {
