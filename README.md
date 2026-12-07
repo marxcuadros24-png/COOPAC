@@ -1,58 +1,77 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# COOPAC Ancascocha (COOPANCAS) — Portal Web Institucional
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Portal web institucional de la **Cooperativa de Ahorro y Crédito Ancascocha (COOPANCAS)**, ubicada en Jr. Comercio 512, Coracora, Parinacochas, Ayacucho (Registro SBS N.° 000150-2019-REG.COOPAC-SBS · Nivel Operativo 2A · Ley N.° 30822).
 
-## About Laravel
+## Stack Tecnológico
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Backend:** PHP `^8.3`, Laravel `^13.17`
+- **Frontend:** Blade Templates, CSS modular (`@layer`), JavaScript nativo (ES Modules)
+- **Tipografía:** Playfair Display (editorial/encabezados), Plus Jakarta Sans (UI) e Inter (cuerpo y cifras `tabular-nums`)
+- **Base de datos:** SQLite / MySQL (compatible vía Eloquent y migraciones)
+- **Pruebas:** PHPUnit `^12.5`
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Funcionalidades Principales
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- **Inicio y Carrusel de Campañas (`/`):** Portada editorial, carrusel interactivo de campañas, comunicados y convocatorias, acceso rápido a servicios y solicitud de contacto con analista (`POST /solicitar-analista`).
+- **Secciones Institucionales y Órganos de Gobierno:** Nuestra Historia, ¿Quiénes somos?, Estatuto, Asamblea de Delegados, Consejo de Administración, Consejo de Vigilancia, Comité de Educación, Comité Electoral y Gerencia.
+- **Productos y Servicios:** Aportes (`/aportes`), Ahorros (`/ahorros`), Créditos con simulador interactivo (`/creditos`) y afiliación (`/hazte-socio`).
+- **Actualidad y Convocatorias:** Noticias y comunicados (`/noticias`) y convocatorias con descarga de bases en PDF (`/convocatorias`).
+- **Agencias y Mapa Interactivo (`/agencias`):** Datos de atención de la sede principal en Jr. Comercio 512, mapa interactivo de Google Maps (`-15.017391, -73.778519`) y enlace directo a indicaciones.
+- **Libro de Reclamaciones Virtual (`/libro-de-reclamaciones`):** Registro conforme a la Ley N.° 29571 (Indecopi), persistencia en base de datos, generación de código de reclamo y carga segura de evidencias (imágenes, PDF o video).
+- **Panel Administrativo (`/admin`):** Autenticación con limitación de intentos (`throttle`) y gestión de comunicados del carrusel y convocatorias PDF.
+- **Canales y Respaldo:** Enlace oficial al portal de la SBS (`https://www.sbs.gob.pe/`), Facebook oficial (`https://www.facebook.com/coopancas`) y botón de contacto por WhatsApp.
 
-## Learning Laravel
+## Instalación Local
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### Requisitos previos
+- PHP 8.3 o superior (con extensiones `pdo_sqlite` / `pdo_mysql`, `mbstring`, `fileinfo`, `openssl`)
+- Composer 2.x
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+### Pasos
 
 ```bash
-composer require laravel/boost --dev
+# 1. Clonar el repositorio
+git clone https://github.com/marxcuadros24-png/COOPAC.git
+cd COOPAC
 
-php artisan boost:install
+# 2. Instalar dependencias de PHP
+composer install
+
+# 3. Configurar variables de entorno
+cp .env.example .env
+php artisan key:generate
+
+# 4. Ejecutar migraciones y enlace simbólico de almacenamiento
+php artisan migrate
+php artisan storage:link
+
+# 5. Iniciar el servidor de desarrollo
+php artisan serve
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+La aplicación estará disponible en `http://127.0.0.1:8000`.
 
-## Contributing
+## Pruebas
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+php artisan test
+```
 
-## Code of Conduct
+## Convenciones de Git
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Este repositorio sigue **Conventional Commits** y **Semantic Versioning (SemVer)**:
 
-## Security Vulnerabilities
+- **Formato de commits:** `<type>(<scope>): <descripción corta en imperativo y minúsculas>`
+  - `feat`: nueva funcionalidad
+  - `fix`: corrección de errores
+  - `docs`: cambios solo en documentación
+  - `refactor`: refactorización sin cambio funcional
+  - `perf`: mejoras de rendimiento
+  - `test`: adición o ajuste de pruebas
+  - `chore`: mantenimiento, configuración o dependencias
+- **Nomenclatura de ramas:** `feat/<descripcion>`, `fix/<descripcion>`, `chore/<descripcion>`, `release/<version>`.
+- **Reglas:** Commits atómicos, nunca subir archivos `.env`, credenciales, `vendor/` ni artefactos generados.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Licencia
 
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Uso institucional para **COOPAC Ancascocha (COOPANCAS)**.
